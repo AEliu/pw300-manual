@@ -206,6 +206,12 @@ body {
   font-size: 14px;
   padding: 6px 14px;
 }
+.install-btn[hidden] { display: none; }
+.install-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
 
 .nav-bar {
   max-width: 1200px;
@@ -1185,6 +1191,41 @@ body {
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
+/* Toast */
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 14px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s var(--ease);
+}
+.app-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.app-toast-btn {
+  appearance: none;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
 /* Footer */
 .site-footer {
   max-width: 1200px;
@@ -1264,7 +1305,8 @@ body {
 
 @media print {
   .site-header, .mode-tabs, .search-trigger, .sim-box,
-  .to-top, .lightbox, .fault-cards, .icon-btn { display: none !important; }
+  .to-top, .lightbox, .fault-cards, .icon-btn,
+  .install-btn, .app-toast { display: none !important; }
   #view-troubleshooting .table-wrap { display: block !important; }
   .view { display: block !important; page-break-after: always; animation: none !important; }
   body { background: #FFFFFF; }

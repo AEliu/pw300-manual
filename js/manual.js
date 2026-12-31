@@ -716,6 +716,79 @@
     suppressHistory = false;
   }
 
+  // PWA: Service Worker, Install Prompt & Offline Status
+  function initPwa() {
+    const toastEl = document.getElementById("appToast");
+    let toastTimer = null;
+
+    function showToast(message, actionLabel, onAction) {
+      if (!toastEl) return;
+      clearTimeout(toastTimer);
+      toastEl.innerHTML = "";
+      const span = document.createElement("span");
+      span.textContent = message;
+      toastEl.appendChild(span);
+      if (actionLabel && typeof onAction === "function") {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "app-toast-btn";
+        btn.textContent = actionLabel;
+        btn.addEventListener("click", () => {
+          toastEl.classList.remove("show");
+          onAction();
+        });
+        toastEl.appendChild(btn);
+      }
+      toastEl.classList.add("show");
+      if (!actionLabel) {
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3600);
+      }
+    }
+
+    const installBtn = document.getElementById("installBtn");
+    let deferredPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installBtn) installBtn.hidden = false;
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        try { await deferredPrompt.userChoice; } catch (err) {}
+        deferredPrompt = null;
+        installBtn.hidden = true;
+      });
+    }
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      if (installBtn) installBtn.hidden = true;
+      showToast("已安装到主屏幕，可离线查阅。");
+    });
+
+    window.addEventListener("offline", () => showToast("当前处于离线模式，已使用本地缓存。"));
+    window.addEventListener("online", () => showToast("网络已恢复连接。"));
+
+    const canRegisterSw = "serviceWorker" in navigator &&
+      (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1");
+
+    if (canRegisterSw) {
+      const hadController = !!navigator.serviceWorker.controller;
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (hadController) {
+          showToast("说明书内容已更新", "刷新", () => location.reload());
+        }
+      });
+    }
+  }
+
   // Init
   initPins();
   renderWizard();
@@ -728,4 +801,5 @@
   renderFaults();
   renderSpecs();
   initShell();
+  initPwa();
 })();

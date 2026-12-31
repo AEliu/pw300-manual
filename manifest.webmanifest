@@ -1,0 +1,50 @@
+{
+  "name": "PW300 智能真空包装机使用说明书",
+  "short_name": "PW300 说明书",
+  "description": "PW300 智能真空包装机交互式使用说明书，支持离线查阅。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F5F0",
+  "theme_color": "#F6F5F0",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "操作指南",
+      "short_name": "操作",
+      "url": "./#operations",
+      "icons": [
+        { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }
+      ]
+    },
+    {
+      "name": "故障排除",
+      "short_name": "故障",
+      "url": "./#troubleshooting",
+      "icons": [
+        { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }
+      ]
+    }
+  ]
+}
