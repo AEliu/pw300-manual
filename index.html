@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PW300 智能真空包装机 使用说明书</title>
+<meta name="theme-color" content="#F6F5F0">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("pw300_theme");
+      if (!t) t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
 <style>
   :root {
     --bg: #F6F5F0;
@@ -24,8 +34,8 @@
     --led-off: #3E4044;
     --led-on: #FF6B2B;
     --led-green: #4ADE80;
-    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Roboto Mono", Menlo, Consolas, monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Consolas, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   }
 
   * { box-sizing: border-box; }
@@ -698,6 +708,411 @@
     .view { display: block !important; page-break-after: always; }
     body { background: #FFFFFF; }
   }
+
+  /* ================= Enhancements ================= */
+  :root {
+    --radius: 10px;
+    --radius-sm: 6px;
+    --on-ink: #FFFFFF;
+    --header-bg: rgba(246, 245, 240, 0.86);
+    --spec-key-bg: #FAFAF7;
+    --ok-border: #B7D4C3;
+    --ok-ink: #315440;
+    --frame-border: #EAE8E1;
+    --shadow-sm: 0 1px 2px rgba(24,24,23,.04), 0 1px 3px rgba(24,24,23,.05);
+    --shadow-md: 0 6px 20px -6px rgba(24,24,23,.14), 0 2px 6px rgba(24,24,23,.05);
+    --shadow-lg: 0 24px 60px -12px rgba(24,24,23,.28);
+    --ease: cubic-bezier(.2,.7,.2,1);
+    color-scheme: light;
+  }
+  @media screen {
+    [data-theme="dark"] {
+      --bg: #121211;
+      --surface: #1B1B1A;
+      --surface-muted: #242422;
+      --ink: #ECEAE3;
+      --ink-secondary: #B4B1A8;
+      --ink-tertiary: #84817A;
+      --border: #2F2E2B;
+      --border-strong: #4A4843;
+      --accent: #F2804A;
+      --accent-soft: rgba(242,128,74,.12);
+      --ok: #4CB37A;
+      --ok-soft: rgba(76,179,122,.12);
+      --on-ink: #121211;
+      --header-bg: rgba(18,18,17,.82);
+      --spec-key-bg: #20201E;
+      --ok-border: rgba(76,179,122,.38);
+      --ok-ink: #9ED9B5;
+      --frame-border: #2F2E2B;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+      --shadow-md: 0 8px 24px -8px rgba(0,0,0,.6);
+      --shadow-lg: 0 24px 60px -12px rgba(0,0,0,.7);
+      color-scheme: dark;
+    }
+    [data-theme="dark"] .key-chip { background: #3A3B3F; }
+  }
+  body { transition: background-color .25s, color .25s; }
+  ::selection { background: var(--accent); color: #FFFFFF; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Header */
+  .site-header {
+    background: var(--header-bg);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom-color: var(--border);
+    transition: box-shadow .2s, background-color .25s;
+  }
+  .site-header.scrolled { box-shadow: var(--shadow-md); }
+  .brand { align-items: center; gap: 10px; }
+  .brand-mark {
+    position: relative;
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--on-ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-mark::after {
+    content: "";
+    position: absolute; right: -3px; top: -3px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .search-trigger { border-radius: 999px; padding: 6px 8px 6px 12px; min-width: 168px; justify-content: space-between; }
+  .search-trigger svg { width: 14px; height: 14px; }
+  .search-trigger-label { display: inline-flex; align-items: center; gap: 6px; }
+  .kbd { border-radius: 4px; background: var(--surface-muted); }
+  .header-actions .btn-sm { border-radius: 999px; }
+  .icon-btn {
+    width: 32px; height: 32px; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color .15s, border-color .15s, transform .2s var(--ease);
+  }
+  .icon-btn:hover { color: var(--ink); border-color: var(--ink); }
+  .icon-btn:active { transform: scale(.94); }
+  .icon-btn svg { width: 16px; height: 16px; }
+  .icon-sun { display: none; }
+  [data-theme="dark"] .icon-sun { display: block; }
+  [data-theme="dark"] .icon-moon { display: none; }
+
+  .nav-bar {
+    border-top-color: var(--border);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  }
+  .nav-tab { position: relative; border-bottom: 0; padding-bottom: 12px; }
+  .nav-tab::after {
+    content: "";
+    position: absolute; left: 12px; right: 12px; bottom: 0;
+    height: 2px; border-radius: 2px 2px 0 0;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform .25s var(--ease);
+  }
+  .nav-tab.active::after { transform: scaleX(1); }
+
+  /* View transition */
+  .view.active { animation: viewIn .35s var(--ease); }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* Section heads */
+  .section-head { position: relative; border-bottom-color: var(--border); }
+  .section-head::after {
+    content: "";
+    position: absolute; left: 0; bottom: -1px;
+    width: 56px; height: 2px;
+    background: var(--accent);
+  }
+  .section-head .section-kicker { color: var(--accent); }
+  .section-title { font-size: 26px; }
+
+  /* Surfaces */
+  .card, .cover-banner, .part-detail, .sim-box, .table-wrap, .diagram-wrap,
+  .mode-diagram, .toc-card, .step-item, .safety-item, .modal { border-radius: var(--radius); }
+  .card, .table-wrap, .diagram-wrap, .toc-card, .safety-item, .step-item, .part-detail { box-shadow: var(--shadow-sm); }
+  .cover-banner {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    border-color: var(--border);
+    box-shadow: var(--shadow-md);
+    background: radial-gradient(120% 140% at 0% 0%, var(--accent-soft) 0%, transparent 46%), var(--surface);
+  }
+  .cover-heading { font-size: clamp(26px, 3.4vw, 36px); }
+  .cover-specs-mini span { border-radius: 999px; padding: 3px 10px; background: var(--surface); }
+  .art-frame { border-radius: var(--radius-sm); border-color: var(--frame-border); }
+  .art-frame img, .mode-diagram img { cursor: zoom-in; transition: transform .4s var(--ease); }
+  .art-frame:hover img { transform: scale(1.02); }
+  .part-detail { border: 1px solid var(--border); border-left: 3px solid var(--accent); }
+  .part-badge { border-radius: 6px; }
+  .part-item { border-radius: 8px; }
+  .sim-box { border-color: var(--border); box-shadow: var(--shadow-md); }
+  .sim-status { border-radius: var(--radius-sm); }
+  .panel-chassis { border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 6px 16px -6px rgba(0,0,0,.45); }
+  .panel-btn { border-radius: 6px; }
+  .panel-btn:active, .pm-sub:active { transform: translateY(1px); }
+  .seven-seg { border-radius: 6px; text-shadow: 0 0 8px rgba(255,107,43,.65); }
+
+  /* Buttons, pills, tabs */
+  .btn { border-radius: 8px; color: var(--on-ink); transition: opacity .15s, transform .15s, box-shadow .15s; }
+  .btn:hover { box-shadow: var(--shadow-md); }
+  .btn:active { transform: translateY(1px); }
+  .btn-outline { color: var(--ink); }
+  .btn-outline:hover { box-shadow: none; }
+  .pill, .mode-tab { border-radius: 999px; }
+  .pill.active, .mode-tab.active { color: var(--on-ink); }
+  .pill:disabled { opacity: .4; cursor: not-allowed; border-color: var(--border); }
+
+  /* TOC cards */
+  .toc-card { position: relative; padding: 16px; transition: border-color .2s, transform .2s var(--ease), box-shadow .2s; }
+  .toc-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .toc-card::after {
+    content: "→";
+    position: absolute; right: 14px; bottom: 12px;
+    font-family: var(--mono);
+    color: var(--ink-tertiary);
+    transition: transform .2s var(--ease), color .2s;
+  }
+  .toc-card:hover::after { transform: translateX(3px); color: var(--accent); }
+  .toc-desc { padding-right: 18px; }
+
+  /* Wizard */
+  .wizard-result { border-top-color: var(--border); }
+  .rec-tag { border-radius: 999px; padding: 2px 10px; }
+
+  /* Pins (always on a white diagram) */
+  .pin-btn { background: rgba(255,255,255,.94); color: #181817; border-color: #181817; }
+  .pin-btn:hover { background: #181817; color: #FFFFFF; }
+  .pin-btn.active { background: #C84B11; border-color: #C84B11; color: #FFFFFF; animation: pinPulse 1.8s ease-out infinite; }
+  @keyframes pinPulse {
+    0% { box-shadow: 0 0 0 0 rgba(200,75,17,.5); }
+    70% { box-shadow: 0 0 0 10px rgba(200,75,17,0); }
+    100% { box-shadow: 0 0 0 0 rgba(200,75,17,0); }
+  }
+
+  /* Steps */
+  .step-item { transition: border-color .15s, background .15s, transform .15s var(--ease); }
+  .step-item:hover { transform: translateX(2px); }
+  .step-item.checked { border-color: var(--ok-border); }
+  .step-item.checked .step-text { color: var(--ok-ink); }
+  .step-check { border-radius: 50%; transition: background .15s, border-color .15s, transform .2s var(--ease); }
+  .step-item.checked .step-check { color: #FFFFFF; transform: scale(1.06); }
+  .progress-track { border-radius: 999px; }
+  .progress-fill { border-radius: 999px; transition: width .35s var(--ease); }
+  .key-chip { border-radius: 4px; padding: 1px 7px; }
+
+  /* Callouts */
+  .callout, .callout-neutral { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+
+  /* Safety */
+  .safety-item { align-items: center; }
+  .safety-item.critical { background: linear-gradient(90deg, var(--accent-soft), var(--surface) 45%); }
+  .safety-cat { border-radius: 999px; padding: 1px 8px; }
+
+  /* Tables */
+  .tech-table td { transition: background .15s; }
+  .tech-table tbody tr:hover td:not([rowspan]) { background: var(--surface-muted); }
+  .spec-table td.spec-key { background: var(--spec-key-bg); }
+
+  /* Fault cards (mobile) */
+  .fault-cards { display: none; flex-direction: column; gap: 10px; }
+  .fault-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .fault-card-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--surface-muted); font-weight: 700; font-size: 14px; }
+  .fault-card-num { font-family: var(--mono); font-size: 11px; color: #FFFFFF; background: var(--accent); border-radius: 6px; padding: 2px 6px; }
+  .fault-card-count { margin-left: auto; font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--ink-tertiary); }
+  .fault-card-list { list-style: none; margin: 0; padding: 0; }
+  .fault-card-list li { padding: 10px 14px; border-top: 1px solid var(--border); font-size: 13px; }
+  .fault-cause { font-weight: 600; color: var(--ink); }
+  .fault-action { margin-top: 2px; color: var(--ink-secondary); }
+  .fault-action::before { content: "处理 → "; color: var(--ok); font-weight: 600; }
+
+  /* Search modal */
+  .modal-backdrop { background: rgba(10,10,10,.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .modal-backdrop.open .modal { animation: modalIn .22s var(--ease); }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: none; } }
+  .modal { border: 1px solid var(--border); box-shadow: var(--shadow-lg); }
+  .search-hit { border-radius: 8px; border-bottom: 0; }
+  .search-hit:hover, .search-hit.is-active { background: var(--surface-muted); }
+  .search-hit.is-active { box-shadow: inset 3px 0 0 var(--accent); }
+  .search-hit mark { background: var(--accent-soft); color: var(--accent); padding: 0 1px; border-radius: 3px; }
+  .search-empty { padding: 28px 20px; text-align: center; color: var(--ink-tertiary); font-size: 13px; }
+  .modal-foot { display: flex; flex-wrap: wrap; gap: 14px; padding: 8px 14px; border-top: 1px solid var(--border); background: var(--surface-muted); font-size: 11px; color: var(--ink-tertiary); }
+  .modal-foot .kbd { display: inline-block; margin-right: 3px; }
+
+  /* Back to top */
+  .to-top {
+    position: fixed; right: 20px; bottom: 24px; z-index: 50;
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-md);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    opacity: 0; transform: translateY(12px); pointer-events: none;
+    transition: opacity .2s, transform .2s var(--ease), border-color .15s;
+  }
+  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+  .to-top:hover { border-color: var(--ink); }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 120;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 32px 16px;
+    background: rgba(10,10,10,.84);
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; animation: fadeIn .2s ease; }
+  .lightbox img { max-width: min(1200px, 100%); max-height: calc(100vh - 120px); background: #FFFFFF; border-radius: 8px; box-shadow: var(--shadow-lg); }
+  .lightbox-cap { margin-top: 12px; max-width: 720px; text-align: center; font-size: 13px; color: #E5E5E5; }
+  .lightbox-close {
+    position: absolute; top: 16px; right: 16px;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.08);
+    color: #FFFFFF; font-size: 16px; cursor: pointer;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .site-footer { border-top-color: var(--border); }
+
+  /* ===== Icons replacing section numbers ===== */
+  .nav-icon { width: 17px; height: 17px; display: inline-flex; color: var(--ink-tertiary); transition: color .15s, transform .2s var(--ease); }
+  .nav-icon svg, .toc-icon svg { width: 100%; height: 100%; }
+  .nav-tab:hover .nav-icon { color: var(--ink-secondary); }
+  .nav-tab.active .nav-icon { color: var(--accent); }
+  .toc-meta { justify-content: flex-start; margin-bottom: 6px; }
+  .toc-icon {
+    width: 38px; height: 38px; padding: 9px;
+    display: inline-flex; border-radius: 10px;
+    background: var(--accent-soft); color: var(--accent);
+    transition: background .2s, color .2s, transform .2s var(--ease);
+  }
+  .toc-card:hover .toc-icon { background: var(--accent); color: #FFFFFF; transform: rotate(-4deg) scale(1.04); }
+
+  /* ===== Typography refinement & readable type scale ===== */
+  body { font-size: 16px; line-height: 1.72; }
+  .header-inner, .nav-bar, .main, .site-footer { max-width: 1200px; }
+  .header-inner { min-height: 60px; }
+  .brand-title { font-size: 17px; letter-spacing: 0.02em; }
+  .brand-meta { font-size: 12px; letter-spacing: 0.08em; }
+  .brand-mark { width: 32px; height: 32px; font-size: 12px; }
+  .search-trigger { font-size: 14px; }
+  .icon-btn { width: 36px; height: 36px; }
+  .header-actions .btn-sm { font-size: 14px; padding: 6px 14px; }
+  .nav-tab { font-size: 15px; padding: 12px 14px 13px; gap: 7px; }
+  .section-kicker { font-family: var(--sans); font-weight: 600; font-size: 12.5px; letter-spacing: 0.06em; }
+  .section-title { font-size: 30px; letter-spacing: 0.015em; }
+  .section-sub { font-size: 15.5px; margin-top: 6px; }
+  .cover-model { font-family: var(--sans); font-size: 13.5px; font-weight: 700; letter-spacing: 0.06em; }
+  .cover-heading { letter-spacing: 0.015em; }
+  .cover-specs-mini { font-family: var(--sans); font-size: 13.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .cover-maker { font-size: 14px; }
+  .wizard-group-label { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }
+  .pill { font-size: 15px; padding: 8px 16px; }
+  .rec-tag { font-family: var(--sans); font-size: 12.5px; font-weight: 600; }
+  .rec-title { font-size: 21px; }
+  .rec-specs { font-size: 14.5px; }
+  .rec-specs strong { font-family: var(--sans); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .btn { font-size: 15px; padding: 10px 18px; }
+  .btn-sm { font-size: 13.5px; padding: 6px 12px; }
+  .toc-name { font-size: 17px; }
+  .toc-desc { font-size: 14px; }
+  .part-item { font-size: 14.5px; padding: 10px 12px; }
+  .part-item-idx { font-size: 12px; min-width: 20px; font-variant-numeric: tabular-nums; }
+  .part-badge { width: 28px; height: 28px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .mode-tab { font-size: 14.5px; padding: 8px 15px; }
+  .mode-diagram-caption { font-size: 14px; }
+  .progress-row { font-family: var(--sans); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .step-item { padding: 14px 16px; gap: 14px; }
+  .step-text { font-size: 16px; line-height: 1.72; }
+  .step-check { width: 26px; height: 26px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .key-chip { font-family: var(--sans); font-size: 13.5px; font-weight: 600; padding: 1px 8px; vertical-align: 1px; }
+  .callout, .callout-neutral { font-size: 15px; padding: 14px 16px; line-height: 1.7; }
+  .callout-title { font-family: var(--sans); font-size: 13.5px; font-weight: 700; letter-spacing: 0.04em; }
+  .sim-title { font-size: 15.5px; }
+  .sim-badge { font-size: 11px; letter-spacing: 0.06em; }
+  .led-item { font-size: 11px; color: #C4C7CD; }
+  .panel-btn { font-size: 12.5px; }
+  .seven-seg { font-size: 22px; font-variant-numeric: tabular-nums; }
+  .sim-status { font-size: 14.5px; }
+  .sim-status-val { font-family: var(--sans); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sim-log { font-family: var(--sans); font-size: 13.5px; line-height: 1.65; }
+  .safety-item { padding: 14px 16px; }
+  .safety-num { font-size: 13px; font-variant-numeric: tabular-nums; }
+  .safety-cat { font-family: var(--sans); font-size: 12px; font-weight: 500; }
+  .tech-table { font-size: 15px; }
+  .tech-table th { font-family: var(--sans); font-size: 13.5px; font-weight: 700; letter-spacing: 0.02em; }
+  .tech-table th, .tech-table td { padding: 12px 16px; }
+  .tech-table td.idx { font-variant-numeric: tabular-nums; }
+  .spec-table td.spec-val { font-family: var(--sans); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .modal-input { font-size: 16px; }
+  .search-hit-meta { font-family: var(--sans); font-size: 12.5px; font-weight: 600; }
+  .search-hit-text { font-size: 15px; }
+  .fault-card-head { font-size: 16px; }
+  .fault-card-count { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+  .fault-card-list li { font-size: 15px; }
+  .site-footer { font-size: 13.5px; }
+  /* inline-styled text inside templates */
+  .main [style*="font-size:13px"], .main [style*="font-size:13.5px"] { font-size: 15.5px !important; }
+  .main [style*="font-size:11px"] { font-size: 12.5px !important; }
+  .main [style*="font-size:16px"] { font-size: 18px !important; }
+  .main [style*="font-size:17px"] { font-size: 19px !important; }
+  .main [style*="font-size:19px"] { font-size: 22px !important; }
+  .cover-banner p { font-size: 16px !important; }
+
+  @media (max-width: 640px) {
+    body { font-size: 15.5px; }
+    .main { padding-top: 18px; }
+    .section-title { font-size: 24px; }
+    .nav-tab { font-size: 14.5px; padding: 11px 12px 12px; }
+    .step-text { font-size: 15.5px; }
+    .cover-banner { padding: 18px; }
+    .search-trigger { min-width: 0; }
+    .mode-tabs, .safety-filters {
+      flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+      margin-left: -16px; margin-right: -16px; padding: 0 16px 2px;
+    }
+    .mode-tabs::-webkit-scrollbar, .safety-filters::-webkit-scrollbar { display: none; }
+    .mode-tab, .safety-filters .pill { white-space: nowrap; flex-shrink: 0; }
+    #view-troubleshooting .table-wrap { display: none; }
+    .fault-cards { display: flex; }
+    .safety-item { flex-wrap: wrap; row-gap: 6px; }
+    .safety-item > span:nth-child(2) { flex: 1 1 calc(100% - 40px); }
+    .safety-cat { margin-left: 36px; }
+    .modal-foot { display: none; }
+    .to-top { right: 14px; bottom: 16px; }
+  }
+  @media (max-width: 480px) {
+    .header-inner { gap: 8px; }
+    .brand-title { font-size: 14px; }
+    #printBtn { display: none; }
+    .search-trigger { padding: 0; width: 32px; height: 32px; justify-content: center; }
+    .search-trigger-label { font-size: 0; gap: 0; }
+    .search-trigger svg { width: 16px; height: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+  @media print {
+    .to-top, .lightbox, .fault-cards, .icon-btn { display: none !important; }
+    #view-troubleshooting .table-wrap { display: block !important; }
+    .view { animation: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -705,25 +1120,30 @@
 <header class="site-header">
   <div class="header-inner">
     <div class="brand">
+      <span class="brand-mark" aria-hidden="true">PW</span>
       <span class="brand-title">PW300 智能真空包装机</span>
       <span class="brand-meta">USER MANUAL</span>
     </div>
     <div class="header-actions">
       <button type="button" class="search-trigger" id="openSearchBtn">
-        <span>搜索</span>
+        <span class="search-trigger-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>搜索</span>
         <span class="kbd">/</span>
+      </button>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="切换深色模式" title="切换深色 / 浅色模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       </button>
       <button type="button" class="btn btn-outline btn-sm" id="printBtn">打印</button>
     </div>
   </div>
   <nav class="nav-bar" aria-label="说明书章节">
-    <button type="button" class="nav-tab active" data-view="overview"><span class="nav-num">00</span>总览与向导</button>
-    <button type="button" class="nav-tab" data-view="structure"><span class="nav-num">01</span>结构指南</button>
-    <button type="button" class="nav-tab" data-view="operations"><span class="nav-num">02</span>操作指南</button>
-    <button type="button" class="nav-tab" data-view="maintenance"><span class="nav-num">03</span>清洁与维护</button>
-    <button type="button" class="nav-tab" data-view="safety"><span class="nav-num">04</span>安全指引</button>
-    <button type="button" class="nav-tab" data-view="troubleshooting"><span class="nav-num">05</span>故障排除</button>
-    <button type="button" class="nav-tab" data-view="specs"><span class="nav-num">06</span>规格参数</button>
+    <button type="button" class="nav-tab active" data-view="overview"><span class="nav-icon" data-icon="overview" aria-hidden="true"></span>总览与向导</button>
+    <button type="button" class="nav-tab" data-view="structure"><span class="nav-icon" data-icon="structure" aria-hidden="true"></span>结构指南</button>
+    <button type="button" class="nav-tab" data-view="operations"><span class="nav-icon" data-icon="operations" aria-hidden="true"></span>操作指南</button>
+    <button type="button" class="nav-tab" data-view="maintenance"><span class="nav-icon" data-icon="maintenance" aria-hidden="true"></span>清洁与维护</button>
+    <button type="button" class="nav-tab" data-view="safety"><span class="nav-icon" data-icon="safety" aria-hidden="true"></span>安全指引</button>
+    <button type="button" class="nav-tab" data-view="troubleshooting"><span class="nav-icon" data-icon="troubleshooting" aria-hidden="true"></span>故障排除</button>
+    <button type="button" class="nav-tab" data-view="specs"><span class="nav-icon" data-icon="specs" aria-hidden="true"></span>规格参数</button>
   </nav>
 </header>
 
@@ -787,32 +1207,32 @@
     <div class="section-kicker" style="margin-bottom:10px;">MANUAL DIRECTORY · 说明书目录</div>
     <div class="grid-3">
       <button type="button" class="toc-card" data-jump="safety">
-        <div class="toc-meta"><span>01</span><span>安全</span></div>
+        <div class="toc-meta"><span class="toc-icon" data-icon="safety" aria-hidden="true"></span></div>
         <div class="toc-name">安全指引</div>
         <div class="toc-desc">用电、环境、使用与维护安全注意事项</div>
       </button>
       <button type="button" class="toc-card" data-jump="structure">
-        <div class="toc-meta"><span>02</span><span>结构</span></div>
+        <div class="toc-meta"><span class="toc-icon" data-icon="structure" aria-hidden="true"></span></div>
         <div class="toc-name">结构指南</div>
         <div class="toc-desc">整机各部件位置与功能说明</div>
       </button>
       <button type="button" class="toc-card" data-jump="operations">
-        <div class="toc-meta"><span>03</span><span>操作</span></div>
+        <div class="toc-meta"><span class="toc-icon" data-icon="operations" aria-hidden="true"></span></div>
         <div class="toc-name">操作指南</div>
         <div class="toc-desc">单封口、抽真空、外抽罐与充气封口步骤</div>
       </button>
       <button type="button" class="toc-card" data-jump="maintenance">
-        <div class="toc-meta"><span>04</span><span>维护</span></div>
+        <div class="toc-meta"><span class="toc-icon" data-icon="maintenance" aria-hidden="true"></span></div>
         <div class="toc-name">清洁与维护</div>
         <div class="toc-desc">过滤杯清理、日常存放及气嘴拆洗更换</div>
       </button>
       <button type="button" class="toc-card" data-jump="troubleshooting">
-        <div class="toc-meta"><span>05</span><span>排查</span></div>
+        <div class="toc-meta"><span class="toc-icon" data-icon="troubleshooting" aria-hidden="true"></span></div>
         <div class="toc-name">常见故障及排除</div>
         <div class="toc-desc">常见异常现象的原因分析与处理方法</div>
       </button>
       <button type="button" class="toc-card" data-jump="specs">
-        <div class="toc-meta"><span>06</span><span>参数</span></div>
+        <div class="toc-meta"><span class="toc-icon" data-icon="specs" aria-hidden="true"></span></div>
         <div class="toc-name">产品规格参数</div>
         <div class="toc-desc">额定功率、真空度、尺寸与封口规格</div>
       </button>
@@ -823,7 +1243,7 @@
   <section id="view-structure" class="view">
     <div class="section-head">
       <div>
-        <div class="section-kicker">SECTION 01 · STRUCTURE</div>
+        <div class="section-kicker">STRUCTURE · 结构</div>
         <h1 class="section-title">结构指南</h1>
         <p class="section-sub">点击图示编号或右侧部件名称，查看对应结构与功能说明。</p>
       </div>
@@ -851,7 +1271,7 @@
   <section id="view-operations" class="view">
     <div class="section-head">
       <div>
-        <div class="section-kicker">SECTION 02 · OPERATION</div>
+        <div class="section-kicker">OPERATION · 操作</div>
         <h1 class="section-title">操作指南</h1>
         <p class="section-sub">选择对应包装模式查看操作步骤，右侧面板可模拟按键操作与封口倒计时。</p>
       </div>
@@ -935,7 +1355,7 @@
   <section id="view-maintenance" class="view">
     <div class="section-head">
       <div>
-        <div class="section-kicker">SECTION 03 · MAINTENANCE</div>
+        <div class="section-kicker">MAINTENANCE · 维护</div>
         <h1 class="section-title">清洁与维护</h1>
         <p class="section-sub">定期清理过滤杯与抽气嘴，闲置时保持开锁状态，可延长机器使用寿命。</p>
       </div>
@@ -943,7 +1363,7 @@
 
     <div class="grid-2" style="margin-bottom:16px;">
       <div class="card">
-        <div class="section-kicker">01 · FILTER CUP</div>
+        <div class="section-kicker">FILTER CUP · 过滤杯</div>
         <h2 style="margin:2px 0 8px; font-size:17px;">过滤杯取出与倾倒</h2>
         <p style="margin:0 0 12px; font-size:13.5px; color:var(--ink-secondary);">
           请及时倒出过滤杯内的积水，水位切勿超过警戒线，以免水份被吸入真空泵导致损坏。向上拔出过滤杯，打开杯盖即可倾倒。
@@ -954,7 +1374,7 @@
       </div>
 
       <div class="card">
-        <div class="section-kicker">02 · LID STORAGE</div>
+        <div class="section-kicker">LID STORAGE · 上盖存放</div>
         <h2 style="margin:2px 0 8px; font-size:17px;">上盖存放（开锁状态）</h2>
         <p style="margin:0 0 12px; font-size:13.5px; color:var(--ink-secondary);">
           机器闲置时，请先收回抽气嘴，合下上盖并保持<strong>开锁状态</strong>。<strong>切勿锁紧上盖</strong>，以免海绵条长期受压变形，影响抽真空效果。
@@ -966,7 +1386,7 @@
     </div>
 
     <div class="card">
-      <div class="section-kicker">03 · NOZZLE CLEANING &amp; REPLACEMENT</div>
+      <div class="section-kicker">NOZZLE · 气嘴拆洗与更换</div>
       <h2 style="margin:2px 0 6px; font-size:17px;">气嘴清洁及更换</h2>
       <p style="margin:0 0 14px; font-size:13.5px; color:var(--ink-secondary);">
         如抽气嘴堵塞，会导致抽真空效果下降甚至无法抽气，请按以下步骤拆下清洁或更换。
@@ -1003,7 +1423,7 @@
   <section id="view-safety" class="view">
     <div class="section-head">
       <div>
-        <div class="section-kicker">SECTION 04 · SAFETY</div>
+        <div class="section-kicker">SAFETY · 安全</div>
         <h1 class="section-title">安全指引</h1>
         <p class="section-sub">使用本产品前请仔细阅读并遵守以下安全注意事项。</p>
       </div>
@@ -1024,13 +1444,15 @@
   <section id="view-troubleshooting" class="view">
     <div class="section-head">
       <div>
-        <div class="section-kicker">SECTION 05 · TROUBLESHOOTING</div>
+        <div class="section-kicker">TROUBLESHOOTING · 排查</div>
         <h1 class="section-title">常见故障及排除</h1>
         <p class="section-sub">使用过程中如遇异常，可按故障现象筛选并对照排查处理。</p>
       </div>
     </div>
 
     <div class="safety-filters" id="faultFilters"></div>
+
+    <div class="fault-cards" id="faultCards"></div>
 
     <div class="table-wrap">
       <table class="tech-table">
@@ -1051,7 +1473,7 @@
   <section id="view-specs" class="view">
     <div class="section-head">
       <div>
-        <div class="section-kicker">SECTION 06 · SPECIFICATIONS</div>
+        <div class="section-kicker">SPECIFICATIONS · 参数</div>
         <h1 class="section-title">产品规格参数</h1>
         <p class="section-sub">PW300 智能真空包装机技术参数。</p>
       </div>
@@ -1092,6 +1514,16 @@
   <span>图示仅供参考，产品外观与细节以实物为准。</span>
 </footer>
 
+<button type="button" class="to-top" id="toTopBtn" aria-label="返回顶部" title="返回顶部">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图">
+  <button type="button" class="lightbox-close" aria-label="关闭">✕</button>
+  <img id="lightboxImg" alt="">
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+
 <!-- Search Modal -->
 <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="搜索说明书">
   <div class="modal">
@@ -1101,6 +1533,12 @@
       <button type="button" class="btn btn-outline btn-sm" id="closeSearchBtn">ESC</button>
     </div>
     <div class="modal-results" id="searchResults"></div>
+    <div class="modal-foot">
+      <span><span class="kbd">↑</span><span class="kbd">↓</span>选择</span>
+      <span><span class="kbd">Enter</span>打开</span>
+      <span><span class="kbd">Esc</span>关闭</span>
+      <span style="margin-left:auto;"><span class="kbd">Ctrl</span><span class="kbd">K</span>或<span class="kbd">/</span>唤起搜索</span>
+    </div>
   </div>
 </div>
 
@@ -1416,6 +1854,7 @@
       btn.classList.toggle("active", btn.dataset.view === viewName);
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
+    onViewSwitched(viewName);
   }
 
   document.querySelectorAll(".nav-tab").forEach(btn => {
@@ -1432,7 +1871,6 @@
     const isCanister = bag === "canister";
     document.querySelectorAll("#wizAction .pill").forEach(p => {
       p.disabled = isCanister && p.dataset.val !== "vacuum";
-      p.style.opacity = p.disabled ? "0.4" : "1";
     });
     if (isCanister && action !== "vacuum") state.wizard.action = "vacuum";
 
@@ -1524,7 +1962,7 @@
         <span class="part-badge">${part.id}</span>
         <div>
           <div style="font-size:16px; font-weight:700; line-height:1.2;">${part.name}</div>
-          <div style="font-size:11px; color:var(--ink-tertiary); font-family:var(--mono);">${part.group}</div>
+          <div style="font-size:12.5px; color:var(--ink-tertiary); font-weight:500;">${part.group}</div>
         </div>
       </div>
       <div style="font-size:13.5px; color:var(--ink-secondary);">${part.desc}</div>
@@ -1583,7 +2021,7 @@
         <img src="${mode.diagram}" alt="${mode.title}操作示意图">
         <div class="mode-diagram-caption">
           <span>${mode.diagramCap}</span>
-          <span style="font-family:var(--mono); color:var(--ink-tertiary); white-space:nowrap;">${mode.page}</span>
+          <span style="color:var(--ink-tertiary); font-weight:500; white-space:nowrap;">${mode.page}</span>
         </div>
       </div>
 
@@ -1780,6 +2218,18 @@
       });
     });
     document.getElementById("faultTableBody").innerHTML = rowsHtml.join("");
+    document.getElementById("faultCards").innerHTML = filtered.map(f => `
+      <div class="fault-card">
+        <div class="fault-card-head">
+          <span class="fault-card-num">${String(f.num).padStart(2, "0")}</span>
+          <span>${f.symptom}</span>
+          <span class="fault-card-count">${f.rows.length} 项</span>
+        </div>
+        <ol class="fault-card-list">
+          ${f.rows.map(r => `<li><div class="fault-cause">${r.cause}</div><div class="fault-action">${r.action}</div></li>`).join("")}
+        </ol>
+      </div>
+    `).join("");
   }
 
   function renderSpecs() {
@@ -1812,13 +2262,13 @@
     const kw = q.trim().toLowerCase();
     const hits = kw ? searchIndex.filter(item => (item.meta + " " + item.text).toLowerCase().includes(kw)).slice(0, 24) : searchIndex.slice(0, 8);
     if (!hits.length) {
-      searchResults.innerHTML = `<div style="padding:20px; text-align:center; color:var(--ink-tertiary); font-size:13px;">未找到与“${q}”相关的内容</div>`;
+      searchResults.innerHTML = `<div class="search-empty">未找到与“${escapeHtml(q)}”相关的内容</div>`;
       return;
     }
     searchResults.innerHTML = hits.map((h, i) => `
       <button type="button" class="search-hit" data-hit="${i}">
-        <div class="search-hit-meta">${h.meta}</div>
-        <div class="search-hit-text">${h.text}</div>
+        <div class="search-hit-meta">${highlight(h.meta, kw)}</div>
+        <div class="search-hit-text">${highlight(h.text, kw)}</div>
       </button>
     `).join("");
     searchResults.querySelectorAll("[data-hit]").forEach(btn => {
@@ -1838,9 +2288,150 @@
   modal.addEventListener("click", (e) => { if (e.target === modal) closeSearch(); });
   searchInput.addEventListener("input", () => renderSearch(searchInput.value));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "/" && !modal.classList.contains("open") && document.activeElement.tagName !== "INPUT") { e.preventDefault(); openSearch(); }
+    const isCmdK = (e.ctrlKey || e.metaKey) && (e.key || "").toLowerCase() === "k";
+    if ((isCmdK || (e.key === "/" && document.activeElement.tagName !== "INPUT")) && !modal.classList.contains("open")) { e.preventDefault(); openSearch(); }
     else if (e.key === "Escape" && modal.classList.contains("open")) { closeSearch(); }
   });
+
+  // ===== Enhancements: routing, theme, lightbox, search keyboard =====
+  const VIEW_NAMES = { overview: "总览与向导", structure: "结构指南", operations: "操作指南", maintenance: "清洁与维护", safety: "安全指引", troubleshooting: "故障排除", specs: "规格参数" };
+  const BASE_TITLE = document.title;
+  let suppressHistory = false;
+
+  function viewFromHash() {
+    const v = decodeURIComponent(location.hash.replace(/^#/, ""));
+    return Object.prototype.hasOwnProperty.call(VIEW_NAMES, v) ? v : "overview";
+  }
+
+  function onViewSwitched(viewName) {
+    const nav = document.querySelector(".nav-bar");
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      if (btn.dataset.view === viewName) {
+        btn.setAttribute("aria-current", "page");
+        if (nav) nav.scrollTo({ left: btn.offsetLeft - nav.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2, behavior: "smooth" });
+      } else {
+        btn.removeAttribute("aria-current");
+      }
+    });
+    document.title = viewName === "overview" ? BASE_TITLE : `${VIEW_NAMES[viewName]} · ${BASE_TITLE}`;
+    if (!suppressHistory) {
+      const target = viewName === "overview" ? "" : "#" + viewName;
+      if (location.hash !== target) {
+        try { history.pushState(null, "", target || location.pathname + location.search); } catch (e) {}
+      }
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function highlight(text, kw) {
+    if (!kw) return escapeHtml(text);
+    const re = new RegExp(kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    let out = "", last = 0, m;
+    while ((m = re.exec(text))) {
+      out += escapeHtml(text.slice(last, m.index)) + "<mark>" + escapeHtml(m[0]) + "</mark>";
+      last = m.index + m[0].length;
+      if (!m[0].length) re.lastIndex++;
+    }
+    return out + escapeHtml(text.slice(last));
+  }
+
+  const ICONS = {
+    overview: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    structure: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+    operations: '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/>',
+    maintenance: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7V21h3.3l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+    safety: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    troubleshooting: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
+    specs: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'
+  };
+  document.querySelectorAll("[data-icon]").forEach(el => {
+    const d = ICONS[el.dataset.icon];
+    if (d) el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  });
+
+  function initEnhancements() {
+    // Theme toggle
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeBtn");
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    function applyTheme(t) {
+      root.setAttribute("data-theme", t);
+      if (metaTheme) metaTheme.setAttribute("content", t === "dark" ? "#121211" : "#F6F5F0");
+      themeBtn.setAttribute("aria-label", t === "dark" ? "切换到浅色模式" : "切换到深色模式");
+    }
+    applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+    themeBtn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem("pw300_theme", next); } catch (e) {}
+    });
+
+    // Header shadow + back-to-top
+    const header = document.querySelector(".site-header");
+    const toTop = document.getElementById("toTopBtn");
+    let ticking = false;
+    function onScroll() {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      header.classList.toggle("scrolled", y > 4);
+      toTop.classList.toggle("show", y > 480);
+      ticking = false;
+    }
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    onScroll();
+
+    // Image lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightboxImg");
+    const lbCap = document.getElementById("lightboxCap");
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lbImg.removeAttribute("src");
+      document.body.style.overflow = "";
+    }
+    document.addEventListener("click", (e) => {
+      const img = e.target.closest(".art-frame img, .mode-diagram img");
+      if (!img) return;
+      const holder = img.closest(".mode-diagram, .card, .cover-banner");
+      const capEl = holder && holder.querySelector(".mode-diagram-caption span, h2, h1");
+      lbImg.src = img.src;
+      lbImg.alt = img.alt || "";
+      lbCap.textContent = img.alt || (capEl ? capEl.textContent.trim() : "");
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    });
+    lightbox.addEventListener("click", closeLightbox);
+
+    // Keyboard: lightbox Esc + search result navigation
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && lightbox.classList.contains("open")) { closeLightbox(); return; }
+      if (!modal.classList.contains("open")) return;
+      if (e.isComposing || e.keyCode === 229) return;
+      if (!["ArrowDown", "ArrowUp", "Enter"].includes(e.key)) return;
+      if (e.key === "Enter" && document.activeElement && document.activeElement.classList.contains("search-hit")) return;
+      const items = Array.from(searchResults.querySelectorAll(".search-hit"));
+      if (!items.length) return;
+      e.preventDefault();
+      let idx = items.findIndex(el => el.classList.contains("is-active"));
+      if (e.key === "Enter") { (items[idx] || items[0]).click(); return; }
+      idx = e.key === "ArrowDown" ? (idx + 1) % items.length : (idx <= 0 ? items.length - 1 : idx - 1);
+      items.forEach((el, i) => el.classList.toggle("is-active", i === idx));
+      items[idx].scrollIntoView({ block: "nearest" });
+    });
+
+    // Hash routing (deep links + browser back/forward)
+    window.addEventListener("popstate", () => {
+      suppressHistory = true;
+      switchView(viewFromHash());
+      suppressHistory = false;
+    });
+    suppressHistory = true;
+    switchView(viewFromHash());
+    suppressHistory = false;
+  }
 
   // Init
   initPins();
@@ -1853,6 +2444,7 @@
   renderSafety();
   renderFaults();
   renderSpecs();
+  initEnhancements();
 })();
 </script>
 </body>
