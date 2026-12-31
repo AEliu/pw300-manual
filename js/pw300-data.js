@@ -274,8 +274,42 @@ window.PW300_MANUAL = (() => {
     ["封口规格", "6×300(mm)"]
   ];
 
+  const meta = {
+    model: "PW300",
+    name: "智能真空包装机",
+    subtitle: "感谢您选购本产品。使用前请仔细阅读本说明书，并妥善保管以备日后参考。",
+    maker: "东莞市益健包装机械有限公司",
+    powerNote: "本机额定电压为 220V~ / 50Hz，请在符合额定规格的电源环境下使用。",
+    disclaimer: "图示仅供参考，产品外观与细节以实物为准。",
+    highlights: [
+      ["额定电源", "220V~ / 50Hz"],
+      ["额定功率", "250W"],
+      ["真空度", "-70~-80KPa"],
+      ["封口规格", "6×300mm"]
+    ]
+  };
+
+  const quickMatrix = [
+    { scene: "平面袋抽真空", panel: "平面袋", nozzle: "伸出", place: "套在抽气嘴上", time: "4–5 秒", finish: "须手动按「封口」键" },
+    { scene: "纹路袋抽真空（干/湿）", panel: "纹路袋（干/湿）", nozzle: "收回", place: "真空室内（湿性纹路面朝下）", time: "4–5 秒", finish: "自动封口（可提前按封口）" },
+    { scene: "米砖袋抽真空", panel: "米砖袋", nozzle: "收回", place: "真空室内（不越过海绵）", time: "5–6 秒", finish: "须手动按「封口」键" },
+    { scene: "单封口（不抽气）", panel: "平面袋", nozzle: "收回", place: "平铺在高温胶布上", time: "4–5 秒", finish: "按启动键直接倒计时封口" },
+    { scene: "外抽真空罐", panel: "平面袋", nozzle: "伸出", place: "拔水杯接软管连罐盖", time: "—", finish: "抽完旋钮转 Seal 后拔管" },
+    { scene: "平面袋 / 纹路袋充气", panel: "平面袋 / 纹路袋干性", nozzle: "平面伸出 / 纹路收回", place: "拔水杯接软管后放袋", time: "4–5 秒", finish: "充好气按「封口」键" }
+  ];
+
+  const panelKeys = [
+    { key: "数码管", desc: "待机显示设定的封口秒数（1–9 秒），封口时实时倒计时。" },
+    { key: "− / + 键", desc: "增减封口加热时间；常规袋建议 4–5 秒，较厚米砖袋建议 5–6 秒。" },
+    { key: "纹路袋", desc: "选择纹路袋模式，重复点按可在「干性」与「湿性」指示灯之间切换。" },
+    { key: "平面袋 / 米砖袋", desc: "在「平面袋」与「米砖袋」工作模式之间切换。" },
+    { key: "启动 / 停止", desc: "开始当前模式运行；运行中按下可暂停或停止（易碎品可点动控压）。" },
+    { key: "气嘴进出 / 封口", desc: "待机时控制抽气嘴伸出或收回；抽真空或充气过程中按下即收嘴并封口。" }
+  ];
+
   return {
     storageKey: "vac_manual_progress_v1",
+    meta,
     images,
     parts,
     modes,
@@ -283,6 +317,8 @@ window.PW300_MANUAL = (() => {
     extraSearchItems,
     safetyItems,
     faults,
-    specs
+    specs,
+    quickMatrix,
+    panelKeys
   };
 })();

@@ -44,7 +44,7 @@
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       </button>
       <button type="button" class="btn btn-sm install-btn" id="installBtn" hidden>安装</button>
-      <button type="button" class="btn btn-outline btn-sm" id="printBtn">打印</button>
+      <button type="button" class="btn btn-outline btn-sm" id="printBtn" title="打印完整版 A4 使用手册">打印手册</button>
     </div>
   </div>
   <nav class="nav-bar" aria-label="说明书章节">
@@ -449,6 +449,9 @@
 </div>
 
 <div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
+
+<!-- Printable Complete Booklet (visible only in @media print) -->
+<article id="printManual" class="print-manual" aria-hidden="true"></article>
 
 <script src="js/pw300-data.js"></script>
 <script src="js/manual.js"></script>
