@@ -1,12 +1,34 @@
+/* PW300 智能真空包装机 · 单一数据源 */
 window.PW300_MANUAL = (() => {
+  const IMG_BASE = "manuals/pw300/images/";
+
   const images = {
-    overview: "assets/images/product-overview.jpg",
-    structure: "assets/images/structure.jpg",
-    filterCup: "assets/images/filter-cup.jpg",
-    nozzleDisassembly: "assets/images/nozzle-disassembly.jpg",
-    flatNozzle: "assets/images/mode-flat-nozzle.jpg",
-    texturedChamber: "assets/images/mode-textured-chamber.jpg",
-    canister: "assets/images/mode-canister.jpg"
+    overview: IMG_BASE + "product-overview.jpg",
+    structure: IMG_BASE + "structure.jpg",
+    filterCup: IMG_BASE + "filter-cup.jpg",
+    nozzleDisassembly: IMG_BASE + "nozzle-disassembly.jpg",
+    flatNozzle: IMG_BASE + "mode-flat-nozzle.jpg",
+    texturedChamber: IMG_BASE + "mode-textured-chamber.jpg",
+    canister: IMG_BASE + "mode-canister.jpg"
+  };
+
+  const meta = {
+    shortMark: "PW",
+    model: "PW300",
+    name: "智能真空包装机",
+    subtitle: "感谢您选购本产品。使用前请仔细阅读本说明书，并妥善保管以备日后参考。",
+    maker: "东莞市益健包装机械有限公司",
+    dimensions: "400 × 200 × 105 (mm)",
+    powerNote: "本机额定电压为 220V~ / 50Hz，请在符合额定规格的电源环境下使用。",
+    disclaimer: "图示仅供参考，产品外观与细节以实物为准。",
+    structureCaption: "图示状态：上盖打开、抽气嘴伸出（编号 1–13 对应下表部件）",
+    maintIntro: "定期清理过滤杯与抽气嘴，闲置时保持上盖开锁状态，可有效延长使用寿命。",
+    highlights: [
+      ["额定电源", "220V~ / 50Hz"],
+      ["额定功率", "250W"],
+      ["真空度", "-70~-80KPa"],
+      ["封口规格", "6×300mm"]
+    ]
   };
 
   const parts = [
@@ -162,6 +184,29 @@ window.PW300_MANUAL = (() => {
     }
   ];
 
+  const maintCards = [
+    {
+      kicker: "FILTER CUP · 过滤杯",
+      title: "过滤杯取出与倾倒",
+      descHtml: "请及时倒出过滤杯内的积水，水位切勿超过警戒线，以免水份被吸入真空泵导致损坏。向上拔出过滤杯，打开杯盖即可倾倒。",
+      image: images.filterCup
+    },
+    {
+      kicker: "LID STORAGE · 上盖存放",
+      title: "上盖存放（开锁状态）",
+      descHtml: "机器闲置时，请先收回抽气嘴，合下上盖并保持<strong>开锁状态</strong>。<strong>切勿锁紧上盖</strong>，以免海绵条长期受压变形，影响抽真空效果。",
+      image: images.overview
+    }
+  ];
+
+  const maintNozzle = {
+    title: "气嘴清洁及更换",
+    intro: "如抽气嘴堵塞导致吸力下降或无法抽真空，请拔下电源插头后按以下步骤拆洗疏通：",
+    image: images.nozzleDisassembly,
+    caption: "组件分解：气嘴主体 · 硅胶尾盖 · 气管 · 清洁针",
+    tip: "抽气嘴属于易损件；若无法疏通或已损坏，请联系经销商购买更换。"
+  };
+
   const maintSteps = [
     "收回抽气嘴，拔出电源插头，打开机底小盖板。",
     "勾住尾管向上提起，取出抽气嘴。",
@@ -274,21 +319,6 @@ window.PW300_MANUAL = (() => {
     ["封口规格", "6×300(mm)"]
   ];
 
-  const meta = {
-    model: "PW300",
-    name: "智能真空包装机",
-    subtitle: "感谢您选购本产品。使用前请仔细阅读本说明书，并妥善保管以备日后参考。",
-    maker: "东莞市益健包装机械有限公司",
-    powerNote: "本机额定电压为 220V~ / 50Hz，请在符合额定规格的电源环境下使用。",
-    disclaimer: "图示仅供参考，产品外观与细节以实物为准。",
-    highlights: [
-      ["额定电源", "220V~ / 50Hz"],
-      ["额定功率", "250W"],
-      ["真空度", "-70~-80KPa"],
-      ["封口规格", "6×300mm"]
-    ]
-  };
-
   const quickMatrix = [
     { scene: "平面袋抽真空", panel: "平面袋", nozzle: "伸出", place: "套在抽气嘴上", time: "4–5 秒", finish: "须手动按「封口」键" },
     { scene: "纹路袋抽真空（干/湿）", panel: "纹路袋（干/湿）", nozzle: "收回", place: "真空室内（湿性纹路面朝下）", time: "4–5 秒", finish: "自动封口（可提前按封口）" },
@@ -313,6 +343,8 @@ window.PW300_MANUAL = (() => {
     images,
     parts,
     modes,
+    maintCards,
+    maintNozzle,
     maintSteps,
     extraSearchItems,
     safetyItems,

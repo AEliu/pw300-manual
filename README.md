@@ -1,6 +1,6 @@
 # PW300 智能真空包装机使用说明书
 
-PW300 智能真空包装机的网页版使用说明书，纯静态结构，支持桌面端与移动端查阅，并支持 PWA 安装与离线访问。
+PW300 智能真空包装机的网页版使用说明书，纯静态结构，支持桌面端与移动端查阅、PWA 离线安装以及 A4 完整手册打印。
 
 ## 内容概览
 
@@ -15,17 +15,28 @@ PW300 智能真空包装机的网页版使用说明书，纯静态结构，支�
 ## 目录结构
 
 ```text
-├── index.html              # 页面结构
-├── manifest.webmanifest    # PWA 应用清单
-├── sw.js                   # Service Worker（离线缓存）
-├── css/
-│   └── manual.css          # 通用说明书样式
-├── js/
-│   ├── pw300-data.js       # PW300 说明书数据与图示索引
-│   └── manual.js           # 交互逻辑（导航、搜索、灯箱、面板模拟、PWA 等）
+├── index.html                  # 入口页面
+├── manifest.webmanifest        # PWA 应用清单
+├── sw.js                       # Service Worker（离线缓存）
+├── shared/                     # 公共样式与通用交互模块（可复用到其他电器说明书）
+│   ├── css/
+│   │   ├── tokens.css          # 主题变量与设计令牌
+│   │   ├── base.css            # 通用布局与基础组件样式
+│   │   └── print.css           # A4 完整纸质手册打印样式
+│   └── js/
+│       ├── shell.js            # 主题切换、路由、灯箱、图标与轻提示
+│       ├── search.js           # 全文检索弹窗
+│       ├── pwa.js              # PWA 注册、安装与离线状态
+│       ├── renderer.js         # 数据驱动的说明书章节渲染器
+│       └── print-booklet.js    # A4 完整手册打印生成器
+├── manuals/                    # 按电器拆分的内容与专属组件目录
+│   └── pw300/
+│       ├── data.js             # PW300 说明书数据
+│       ├── widgets.css         # 模式向导与功能面板模拟器样式
+│       ├── widgets.js          # 模式向导、面板模拟与页面入口
+│       └── images/             # PW300 说明书示意图
 └── assets/
-    ├── icons/              # 网站与 PWA 图标
-    └── images/             # 说明书示意图
+    └── icons/                  # 网站与 PWA 图标
 ```
 
 ## 使用方式

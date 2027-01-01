@@ -1,0 +1,66 @@
+/* Design Tokens & Theme Definitions */
+:root {
+  --bg: #F6F5F0;
+  --surface: #FFFFFF;
+  --surface-muted: #EFEEE8;
+  --ink: #181817;
+  --ink-secondary: #5C5B56;
+  --ink-tertiary: #8A8880;
+  --border: #DCDAD2;
+  --border-strong: #181817;
+
+  --accent: #C84B11;
+  --accent-soft: #FBF1EC;
+  --ok: #2B6B47;
+  --ok-soft: #EEF5F0;
+  --ok-border: #B7D4C3;
+  --ok-ink: #315440;
+
+  --on-ink: #FFFFFF;
+  --header-bg: rgba(246, 245, 240, 0.86);
+  --spec-key-bg: #FAFAF7;
+  --frame-border: #EAE8E1;
+  --chip-bg: #222325;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow-sm: 0 1px 2px rgba(24, 24, 23, 0.04), 0 1px 3px rgba(24, 24, 23, 0.05);
+  --shadow-md: 0 6px 20px -6px rgba(24, 24, 23, 0.14), 0 2px 6px rgba(24, 24, 23, 0.05);
+  --shadow-lg: 0 24px 60px -12px rgba(24, 24, 23, 0.28);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Consolas, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  color-scheme: light;
+}
+
+@media screen {
+  [data-theme="dark"] {
+    --bg: #121211;
+    --surface: #1B1B1A;
+    --surface-muted: #242422;
+    --ink: #ECEAE3;
+    --ink-secondary: #B4B1A8;
+    --ink-tertiary: #84817A;
+    --border: #2F2E2B;
+    --border-strong: #4A4843;
+
+    --accent: #F2804A;
+    --accent-soft: rgba(242, 128, 74, 0.12);
+    --ok: #4CB37A;
+    --ok-soft: rgba(76, 179, 122, 0.12);
+    --ok-border: rgba(76, 179, 122, 0.38);
+    --ok-ink: #9ED9B5;
+
+    --on-ink: #121211;
+    --header-bg: rgba(18, 18, 17, 0.82);
+    --spec-key-bg: #20201E;
+    --frame-border: #2F2E2B;
+    --chip-bg: #3A3B3F;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 24px 60px -12px rgba(0, 0, 0, 0.7);
+    color-scheme: dark;
+  }
+}
