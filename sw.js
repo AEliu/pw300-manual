@@ -1,27 +1,27 @@
-const CACHE_NAME = "pw300-manual-v4";
+const CACHE_NAME = "pw300-manual-v5";
 
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./shared/css/tokens.css",
-  "./shared/css/base.css",
-  "./shared/css/print.css",
-  "./shared/js/shell.js",
-  "./shared/js/search.js",
-  "./shared/js/pwa.js",
-  "./shared/js/renderer.js",
-  "./shared/js/print-booklet.js",
-  "./manuals/pw300/data.js",
-  "./manuals/pw300/widgets.css",
-  "./manuals/pw300/widgets.js",
-  "./manuals/pw300/images/product-overview.jpg",
-  "./manuals/pw300/images/structure.jpg",
-  "./manuals/pw300/images/filter-cup.jpg",
-  "./manuals/pw300/images/nozzle-disassembly.jpg",
-  "./manuals/pw300/images/mode-flat-nozzle.jpg",
-  "./manuals/pw300/images/mode-textured-chamber.jpg",
-  "./manuals/pw300/images/mode-canister.jpg",
+  "./styles/tokens.css",
+  "./styles/base.css",
+  "./styles/widgets.css",
+  "./styles/print.css",
+  "./scripts/shell.js",
+  "./scripts/search.js",
+  "./scripts/pwa.js",
+  "./scripts/renderer.js",
+  "./scripts/print-booklet.js",
+  "./scripts/data.js",
+  "./scripts/app.js",
+  "./assets/images/product-overview.jpg",
+  "./assets/images/structure.jpg",
+  "./assets/images/filter-cup.jpg",
+  "./assets/images/nozzle-disassembly.jpg",
+  "./assets/images/mode-flat-nozzle.jpg",
+  "./assets/images/mode-textured-chamber.jpg",
+  "./assets/images/mode-canister.jpg",
   "./assets/icons/icon.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
@@ -55,7 +55,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   // Cache-first for static image & icon assets
-  if (url.pathname.includes("/images/") || url.pathname.includes("/icons/")) {
+  if (url.pathname.includes("/assets/")) {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;

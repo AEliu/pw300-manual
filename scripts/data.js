@@ -1,6 +1,6 @@
 /* PW300 智能真空包装机 · 单一数据源 */
 window.PW300_MANUAL = (() => {
-  const IMG_BASE = "manuals/pw300/images/";
+  const IMG_BASE = "assets/images/";
 
   const images = {
     overview: IMG_BASE + "product-overview.jpg",
