@@ -1,4 +1,4 @@
-const CACHE_NAME = "pw300-manual-v2";
+const CACHE_NAME = "pw300-manual-v3";
 
 const PRECACHE_ASSETS = [
   "./",

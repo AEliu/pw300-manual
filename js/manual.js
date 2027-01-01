@@ -135,7 +135,13 @@
     btn.addEventListener("click", () => switchView(btn.dataset.view));
   });
   document.querySelectorAll("[data-jump]").forEach(btn => {
-    btn.addEventListener("click", () => switchView(btn.dataset.jump));
+    btn.addEventListener("click", (e) => {
+      if (btn.tagName === "A") {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+      }
+      switchView(btn.dataset.jump);
+    });
   });
   document.getElementById("printBtn").addEventListener("click", () => {
     printBooklet();

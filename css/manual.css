@@ -112,6 +112,10 @@ body {
   gap: 10px;
   white-space: nowrap;
   flex-shrink: 0;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
 }
 .brand-mark {
   position: relative;
@@ -128,7 +132,10 @@ body {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: transform 0.2s var(--ease);
 }
+.brand:hover .brand-mark { transform: scale(1.04); }
+.brand:hover .brand-title { color: var(--accent); }
 .brand-mark::after {
   content: "";
   position: absolute;
@@ -140,7 +147,7 @@ body {
   background: var(--accent);
   border: 2px solid var(--bg);
 }
-.brand-title { font-size: 17px; font-weight: 700; letter-spacing: 0.02em; }
+.brand-title { font-size: 17px; font-weight: 700; letter-spacing: 0.02em; transition: color 0.15s; }
 .brand-meta {
   font-family: var(--mono);
   font-size: 12px;
